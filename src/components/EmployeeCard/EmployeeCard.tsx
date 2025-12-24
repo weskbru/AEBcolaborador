@@ -1,16 +1,17 @@
 
-import React from 'react';
-import { IEmployee } from '../types';
-import { Phone, Mail, MapPin, ChevronRight, Star } from 'lucide-react';
+import React from "react";
+import type { Employee } from "@/types/employee";
+import { Phone, Mail, MapPin, ChevronRight, Star } from "lucide-react";
+import { getEmployeeAvatar } from "@/utils/employeeAvatar";
 
 interface EmployeeCardProps {
-  employee: IEmployee;
+  employee: Employee;
   index?: number;
 }
 
 const EmployeeCard: React.FC<EmployeeCardProps> = ({ employee, index = 0 }) => {
-  const avatarUrl = employee.fotoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(employee.nome)}&background=030A8C&color=F2E205&size=200&bold=true`;
-  const animationDelay = `${index * 30}ms`;
+  const avatarUrl = getEmployeeAvatar(employee);
+const animationDelay = `${index * 30}ms`;
 
   return (
     <div 
@@ -50,7 +51,7 @@ const EmployeeCard: React.FC<EmployeeCardProps> = ({ employee, index = 0 }) => {
         {/* Unit Badge */}
         <div className="flex justify-center">
            <span className="px-5 py-2 rounded-2xl text-xs font-black bg-[#1B3059] text-white border border-white/10 shadow-inner transition-transform group-hover:scale-110 group-hover:bg-[#030A8C]">
-             {employee.Unidade}
+             {employee.unidade}
            </span>
         </div>
 
@@ -61,7 +62,7 @@ const EmployeeCard: React.FC<EmployeeCardProps> = ({ employee, index = 0 }) => {
                 <MapPin className="w-4 h-4 text-[#030A8C]" />
              </div>
              <span className="text-sm font-bold leading-snug text-slate-700">
-               {employee.nome_unidade}
+               {employee.nomeUnidade}
              </span>
           </div>
         </div>

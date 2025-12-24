@@ -1,4 +1,4 @@
-import { IEmployee } from './types';
+import { IEmployee } from '../../types';
 
 const RAW_DATA = [
     {
